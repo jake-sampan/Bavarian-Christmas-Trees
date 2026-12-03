@@ -555,6 +555,14 @@ section{padding:120px 0}
 .highlights strong{font-size:1.35rem}
 .highlights span{font-size:.78rem}
 @media (max-width:420px){.highlights{gap:8px}.highlights li{padding:10px}.highlights strong{font-size:1.15rem}.highlights span{font-size:.75rem}}
+/* hero treeline: rows sway as if a breeze is moving through them */
+@keyframes tree-sway{0%,100%{transform:skewX(0)}22%{transform:skewX(calc(var(--sway) * -1))}40%{transform:skewX(calc(var(--sway) * -.35))}58%{transform:skewX(calc(var(--sway) * -.8))}78%{transform:skewX(calc(var(--sway) * .15))}}
+@media (prefers-reduced-motion:no-preference){
+ .layers svg path{transform-box:fill-box;transform-origin:50% 100%;will-change:transform;animation:tree-sway var(--sway-t,7s) ease-in-out infinite}
+ .layers svg:nth-child(1) path{--sway:.9deg;--sway-t:8.5s;animation-delay:-1.2s}
+ .layers svg:nth-child(2) path{--sway:1.4deg;--sway-t:7.2s;animation-delay:-.6s}
+ .layers svg:nth-child(3) path{--sway:2deg;--sway-t:6.4s}
+}
 /* list items lift slightly on hover */
 .footer-links a,.footer-contact a,.steps .step,.signs li,.highlights li,.way li,.how .station,.grow-card,.end li>*,.tips li>*,.kinds-list>div>*,.rv-grid li>*,.info-row>*,.end li::before{transition:transform .35s var(--ease)}
 /* rows with divider lines: the line stays put, only the content lifts */
