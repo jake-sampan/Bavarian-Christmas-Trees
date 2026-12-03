@@ -464,7 +464,8 @@ section{padding:120px 0}
 .hero-badge svg{width:16px;height:16px;fill:var(--gold)}
 .tag .link{margin-top:14px}
 /* garland tags sit on the hero's treeline */
-.garland{margin-top:-96px;z-index:3;background:linear-gradient(to bottom,transparent 0 96px,var(--night) 96px)}
+.garland{margin-top:0;padding-top:60px;background:var(--night)}
+.garland .rope{top:60px}
 .st-photo[src*="cutout"]{object-fit:contain;background:#e4ebdf}
 /* choose your tree: the trail, on cream paper */
 .journey.trail{background:var(--snow);color:var(--ink);padding:96px 0 90px}
@@ -528,13 +529,18 @@ section{padding:120px 0}
 .crumb a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .crumb [aria-current]{color:var(--snow)}
 /* footer: room for the floating button so it never covers the credit */
-.footer{padding-bottom:96px}
+.footer{padding-top:90px;padding-bottom:96px}
+@media (max-width:1024px){.footer{padding-top:60px}}
 .footer-contact small{display:none}
 /* floating contact button */
 .help-panel{width:260px}
 .help-panel a{align-items:center;gap:12px;justify-content:flex-start}
 .help-panel a svg{width:20px;height:20px;flex:none;fill:var(--pine)}
 .help-panel a span{margin-left:auto}
+/* list items lift slightly on hover */
+.steps .step,.signs li,.highlights li,.way li,.how .station,.grow-card,.end li>*,.tips li>*,.kinds-list>div>*,.rv-grid li>*,.info-row>*,.end li::before{transition:transform .35s var(--ease)}
+/* rows with divider lines: the line stays put, only the content lifts */
+@media (hover:hover){.steps .step:hover,.signs li:hover,.highlights li:hover,.way li:hover,.how .station:hover,.grow-card:hover,.end li:hover>*,.tips li:hover>*,.kinds-list>div:hover>*,.rv-grid li:hover>*,.info-row:hover>*,.end li:hover::before{transform:translateY(-6px)}}
 /* global CTA strip, the same on every page, just above the footer */
 section.cta-strip{background:var(--sky);color:var(--snow);padding:40px 0}
 .strip-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
