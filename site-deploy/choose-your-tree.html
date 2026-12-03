@@ -638,6 +638,12 @@ section{padding:120px 0}
 @media (max-width:900px){.topbar .brand-logo{height:50px}}
 .footer .brand-logo{display:block;height:84px;width:auto}
 @media (max-width:900px){.footer .brand-logo{height:68px}}
+.hero-photo img[src*="family-tree"]{object-position:50% 62%}
+.how .stations-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;padding-top:90px;margin-bottom:40px}
+.how .stations-head h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1}
+.how .stations-head p{color:var(--ink-soft);max-width:46ch}
+@media (max-width:1024px){.how .stations-head{padding-top:60px}}
+@media (max-width:900px){.how .stations-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}}
 /* list items lift slightly on hover */
 .footer-links a,.footer-contact a,.steps .step,.signs li,.highlights li,.way li,.how .station,.grow-card,.end li>*,.tips li>*,.kinds-list>div>*,.rv-grid li>*,.info-row>*,.end li::before{transition:transform .35s var(--ease)}
 /* rows with divider lines: the line stays put, only the content lifts */
@@ -709,7 +715,7 @@ section{padding:96px 0}
     <li><a href="#faq">FAQs</a></li>
    </ul>
   </div>
-  <figure class="hero-photo"><img src="assets/images/farmer-friday-camacho.webp" alt="Robert and Franco Camacho among the trees on their farm" width="900" height="675"></figure>
+  <figure class="hero-photo"><img src="assets/images/family-tree-truck.webp" alt="A family beside their pickup with a fresh tree from the farm loaded in the back" width="504" height="619"></figure>
  </div>
 </section>
 
@@ -759,11 +765,15 @@ section{padding:96px 0}
    </g>
   </svg>
  </div>
+ <div class="wrap stations-head">
+  <h3>Your visit, step by step</h3>
+  <p>From the first walk down the rows to the drive home, here&rsquo;s what to expect when you come to the farm.</p>
+ </div>
  <ol class="stations wrap">
-  <li class="station"><img src="assets/images/farm-field.webp" alt="Rows of Carolina Sapphires growing on the farm" loading="lazy" width="640" height="480" style="object-position:50% 60%"><span class="station-num">1</span><h3>Walk the rows</h3><p>Bring the family and wander our fields. Take your time; there are trees of every size.</p></li>
-  <li class="station"><img src="assets/images/farm-tree-cutout.webp" alt="A Carolina Sapphire grown on the farm" loading="lazy" width="640" height="480" style="object-position:50% 50%"><span class="station-num">2</span><h3>Choose &amp; tag</h3><p>Found the one? We tag it for you. Reserve it for a later pickup, or have it cut on the spot.</p></li>
-  <li class="station"><img src="assets/images/farmer-friday-camacho.webp" alt="Robert and Franco Camacho on the farm" loading="lazy" width="640" height="480" style="object-position:50% 30%"><span class="station-num">3</span><h3>Cut, shake &amp; net</h3><p>Cut it yourself or let us. We shake out loose needles, net it and help load your car.</p></li>
-  <li class="station"><img src="assets/images/farm-field.webp" alt="The farm's fields at the end of the day" loading="lazy" width="640" height="480" style="object-position:20% 80%"><span class="station-num">4</span><h3>Take it home</h3><p>Get it into fresh water within a few hours and enjoy the season.</p></li>
+  <li class="station"><img src="assets/images/farm-field.webp" alt="Rows of Christmas trees growing in the farm's field" loading="lazy" width="640" height="480"><span class="station-num">1</span><h3>Walk the rows</h3><p>Bring the family and wander our fields. Take your time; there are trees of every size.</p></li>
+  <li class="station"><img src="assets/images/fir-on-the-lot.webp" alt="A tall, full fir standing in its stand at the farm, ready to be tagged" loading="lazy" width="581" height="912" style="object-position:50% 40%"><span class="station-num">2</span><h3>Choose &amp; tag</h3><p>Found the one? We tag it for you. Reserve it for a later pickup, or have it cut on the spot.</p></li>
+  <li class="station"><img src="assets/images/netted-tree-truck.webp" alt="A freshly netted tree in front of a truck loaded with more trees" loading="lazy" width="736" height="979"><span class="station-num">3</span><h3>Cut, shake &amp; net</h3><p>Cut it yourself or let us. We shake out loose needles, net it and help load your car.</p></li>
+  <li class="station"><img src="assets/images/family-tree-truck.webp" alt="A family beside their pickup with a fresh tree loaded in the back" loading="lazy" width="504" height="619" style="object-position:50% 62%"><span class="station-num">4</span><h3>Take it home</h3><p>Get it into fresh water within a few hours and enjoy the season.</p></li>
  </ol>
  <div class="wrap journey-foot"><a class="link" href="tree-care.html">How to keep it fresh at home</a></div>
 </section>
