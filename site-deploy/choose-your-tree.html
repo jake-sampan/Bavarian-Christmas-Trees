@@ -629,10 +629,19 @@ section{padding:120px 0}
 .help-panel a{align-items:center;gap:12px;justify-content:flex-start}
 .help-panel a svg{width:20px;height:20px;flex:none;fill:var(--pine)}
 .help-panel a span{margin-left:auto}
+/* no shadow line where the snowy edge meets the next section */
+.edge{filter:none}
+/* front treeline overhangs the hero bottom so the lighter back layers never peek through */
+.layers svg:last-child{bottom:-2px;height:calc(100% + 2px)}
+/* header logo image */
+.topbar .brand-logo{display:block;height:64px;width:auto}
+@media (max-width:900px){.topbar .brand-logo{height:50px}}
+.footer .brand-logo{display:block;height:84px;width:auto}
+@media (max-width:900px){.footer .brand-logo{height:68px}}
 /* list items lift slightly on hover */
-.steps .step,.signs li,.highlights li,.way li,.how .station,.grow-card,.end li>*,.tips li>*,.kinds-list>div>*,.rv-grid li>*,.info-row>*,.end li::before{transition:transform .35s var(--ease)}
+.footer-links a,.footer-contact a,.steps .step,.signs li,.highlights li,.way li,.how .station,.grow-card,.end li>*,.tips li>*,.kinds-list>div>*,.rv-grid li>*,.info-row>*,.end li::before{transition:transform .35s var(--ease)}
 /* rows with divider lines: the line stays put, only the content lifts */
-@media (hover:hover){.steps .step:hover,.signs li:hover,.highlights li:hover,.way li:hover,.how .station:hover,.grow-card:hover,.end li:hover>*,.tips li:hover>*,.kinds-list>div:hover>*,.rv-grid li:hover>*,.info-row:hover>*,.end li:hover::before{transform:translateY(-6px)}}
+@media (hover:hover){.footer-links a:hover,.footer-contact a:hover,.steps .step:hover,.signs li:hover,.highlights li:hover,.way li:hover,.how .station:hover,.grow-card:hover,.end li:hover>*,.tips li:hover>*,.kinds-list>div:hover>*,.rv-grid li:hover>*,.info-row:hover>*,.end li:hover::before{transform:translateY(-6px)}}
 /* global CTA strip, the same on every page, just above the footer */
 section.cta-strip{background:var(--sky);color:var(--snow);padding:40px 0}
 .strip-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
@@ -661,9 +670,8 @@ section{padding:96px 0}
 <body>
 <header class="topbar">
  <div class="wrap nav">
-  <a class="brand" href="index.html" aria-label="Bavarian Christmas Trees, home page">
-   <svg viewBox="0 0 32 38" aria-hidden="true"><path fill="#c79a3e" d="M16 0l1.6 3.4 3.6.4-2.7 2.5.8 3.6L16 8.1l-3.3 1.8.8-3.6-2.7-2.5 3.6-.4z"/><g transform="translate(0,7)"><path fill="currentColor" d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
-   <span>Bavarian Christmas Trees<small>A family tree farm</small></span>
+  <a class="brand" href="index.html">
+   <img class="brand-logo" src="assets/images/logo.webp" alt="Bavarian Christmas Tree Farm" width="600" height="246">
   </a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="navlinks">
    <svg class="mt-rope" aria-hidden="true"></svg>
@@ -819,9 +827,8 @@ section{padding:96px 0}
  <div class="wrap">
   <div class="footer-main">
    <div>
-    <a class="brand" href="index.html" aria-label="Bavarian Christmas Trees, home page">
-     <svg viewBox="0 0 32 38" aria-hidden="true"><path fill="#c79a3e" d="M16 0l1.6 3.4 3.6.4-2.7 2.5.8 3.6L16 8.1l-3.3 1.8.8-3.6-2.7-2.5 3.6-.4z"/><g transform="translate(0,7)"><path fill="currentColor" d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
-     <span>Bavarian Christmas Trees</span>
+    <a class="brand" href="index.html">
+     <img class="brand-logo" src="assets/images/logo.webp" alt="Bavarian Christmas Tree Farm" width="600" height="246" loading="lazy">
     </a>
     <p class="footer-tagline">A real tree. A family tradition. A little more Christmas magic.</p>
    </div>
