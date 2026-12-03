@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "bavarian-christmas-trees-redesign.html"
+        ],
+        "createdAt": "2026-11-30T04:24:16.744Z",
+        "reason": "Claude decided: flags land on full-bleed section elements (e.g. the new reviews band); their text sits inside .wrap with 28px side insets, confirmed in desktop and 375px screenshots"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site-deploy/our-story.html"
+        ],
+        "createdAt": "2026-11-30T12:17:53.534Z",
+        "reason": "Claude decided: flagged lines are full-bleed section elements; their text sits inside .wrap with 28px side insets, confirmed in desktop and 375px screenshots"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "bavarian-christmas-trees-redesign.html"
+        ],
+        "createdAt": "2026-11-30T12:34:18.874Z",
+        "reason": "user requested: asked in chat to make the community cards a marquee sliding left to right; pause on hover/focus, pause button and reduced-motion fallback included"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site-deploy/index.html"
+        ],
+        "createdAt": "2026-11-30T12:34:19.145Z",
+        "reason": "user requested: asked in chat to make the community cards a marquee sliding left to right; pause on hover/focus, pause button and reduced-motion fallback included"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site-deploy/index.html"
+        ],
+        "createdAt": "2026-11-30T12:48:01.483Z",
+        "reason": "Claude decided: flags land on full-bleed section elements (e.g. the new reviews band); their text sits inside .wrap with 28px side insets, confirmed in desktop and 375px screenshots"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site-deploy/our-story.html"
+        ],
+        "createdAt": "2026-12-01T02:22:39.382Z",
+        "reason": "user requested: asked in chat to make the history cards a slow left-to-right marquee; pause on hover/focus, pause button and reduced-motion fallback included"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site-deploy/community.html"
+        ],
+        "createdAt": "2026-12-01T02:38:32.553Z",
+        "reason": "user requested: asked in chat to make the Google reviews a left-to-right marquee; pause on hover/focus, pause button and reduced-motion fallback included"
+      }
+    ]
+  }
+}

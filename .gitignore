@@ -1,0 +1,17 @@
+# Installers and archives
+*.exe
+*.zip
+
+# Flywheel Local WordPress runtime (logs, DB config)
+Local/
+
+# Netlify local state
+.netlify/
+
+# Tool caches
+.impeccable/hook.cache.json
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

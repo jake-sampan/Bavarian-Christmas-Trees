@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T04:35:43+00:00",
+  "title": "Design System: Bavarian Christmas Trees",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "secondary",
+        "displayName": "Cranberry Sky",
+        "canonical": "#7a1f24",
+        "oklch": "oklch(39.0% 0.125 22.3)",
+        "tonalRamp": [
+          "#240000",
+          "#4b020b",
+          "#761c22",
+          "#944545",
+          "#b16d6a",
+          "#cc9592",
+          "#e6bebb",
+          "#ffe8e6"
+        ]
+      },
+      "sky-deep": {
+        "role": "secondary",
+        "displayName": "Deep Sky",
+        "canonical": "#5e171c",
+        "oklch": "oklch(32.6% 0.102 21.2)",
+        "tonalRamp": [
+          "#230000",
+          "#480810",
+          "#6c292b",
+          "#884e4e",
+          "#a47472",
+          "#c09a99",
+          "#dcc2c1",
+          "#f9ebea"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Cranberry Action Red",
+        "canonical": "#b3262b",
+        "oklch": "oklch(50.3% 0.177 24.8)",
+        "tonalRamp": [
+          "#260000",
+          "#500003",
+          "#7e0a14",
+          "#af2429",
+          "#cd5753",
+          "#e8857e",
+          "#ffb1aa",
+          "#ffdfda"
+        ]
+      },
+      "red-dark": {
+        "role": "primary",
+        "displayName": "Ember Red",
+        "canonical": "#8f1d22",
+        "oklch": "oklch(42.7% 0.149 24.3)",
+        "tonalRamp": [
+          "#260000",
+          "#4f0004",
+          "#7b1219",
+          "#a03b39",
+          "#bc6661",
+          "#d78f8a",
+          "#f0bab5",
+          "#ffe5e1"
+        ]
+      },
+      "pine-far": {
+        "role": "secondary",
+        "displayName": "Far Pine",
+        "canonical": "#123826",
+        "oklch": "oklch(30.7% 0.054 160.0)",
+        "tonalRamp": [
+          "#001005",
+          "#082c1c",
+          "#294a39",
+          "#4d6959",
+          "#73887c",
+          "#99aaa0",
+          "#c2ccc6",
+          "#eaf0ec"
+        ]
+      },
+      "pine": {
+        "role": "secondary",
+        "displayName": "Pine",
+        "canonical": "#1b4a32",
+        "oklch": "oklch(36.9% 0.066 158.3)",
+        "tonalRamp": [
+          "#001104",
+          "#052d1a",
+          "#1f4c35",
+          "#466b55",
+          "#6c8b78",
+          "#94ac9d",
+          "#bdcec4",
+          "#e8f1eb"
+        ]
+      },
+      "pine-light": {
+        "role": "secondary",
+        "displayName": "Light Pine",
+        "canonical": "#2e5e43",
+        "oklch": "oklch(44.0% 0.069 157.2)",
+        "tonalRamp": [
+          "#001005",
+          "#092d1b",
+          "#214c34",
+          "#416c53",
+          "#688c76",
+          "#90ad9b",
+          "#bad0c1",
+          "#e4f3e9"
+        ]
+      },
+      "night": {
+        "role": "secondary",
+        "displayName": "Night Pine",
+        "canonical": "#0b1f15",
+        "oklch": "oklch(21.9% 0.033 160.2)",
+        "tonalRamp": [
+          "#010f07",
+          "#172a20",
+          "#36463d",
+          "#58655d",
+          "#7b857f",
+          "#a0a7a3",
+          "#c6cac8",
+          "#ecefed"
+        ]
+      },
+      "snow": {
+        "role": "neutral",
+        "displayName": "Snow Paper",
+        "canonical": "#f1e6cf",
+        "oklch": "oklch(92.8% 0.033 85.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#44423d",
+          "#646159",
+          "#878276",
+          "#aca495",
+          "#d2c8b5",
+          "#f2eee6"
+        ]
+      },
+      "snow-shade": {
+        "role": "neutral",
+        "displayName": "Shaded Snow",
+        "canonical": "#e6d6b6",
+        "oklch": "oklch(88.1% 0.046 84.6)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272521",
+          "#45423a",
+          "#676054",
+          "#8a816f",
+          "#b0a48c",
+          "#d6c8aa",
+          "#f3eee3"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Frame Gold",
+        "canonical": "#c79a3e",
+        "oklch": "oklch(71.1% 0.120 82.3)",
+        "tonalRamp": [
+          "#100a01",
+          "#302308",
+          "#533e14",
+          "#795c22",
+          "#a17c30",
+          "#ca9d44",
+          "#e9c37c",
+          "#fdeccf"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Fir Ink",
+        "canonical": "#14241a",
+        "oklch": "oklch(24.2% 0.029 156.1)",
+        "tonalRamp": [
+          "#030e07",
+          "#1a291f",
+          "#38463d",
+          "#59655d",
+          "#7c857f",
+          "#a0a7a2",
+          "#c7cac8",
+          "#ecefed"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Fir Ink",
+        "canonical": "#405246",
+        "oklch": "oklch(41.9% 0.030 155.7)",
+        "tonalRamp": [
+          "#050e08",
+          "#1c2920",
+          "#36473c",
+          "#55665b",
+          "#78867d",
+          "#9da8a0",
+          "#c3ccc6",
+          "#ebf0ec"
+        ]
+      },
+      "on-sky": {
+        "role": "neutral",
+        "displayName": "Sky Ink",
+        "canonical": "#f0d9cf",
+        "oklch": "oklch(90.1% 0.029 45.0)",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#272423",
+          "#46413f",
+          "#685f5b",
+          "#8c7f7a",
+          "#b1a19a",
+          "#d9c4bb",
+          "#f5ece9"
+        ]
+      },
+      "on-night": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#d9d2bf",
+        "oklch": "oklch(86.4% 0.027 90.1)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262523",
+          "#44423d",
+          "#646159",
+          "#868277",
+          "#aaa596",
+          "#cfc9b7",
+          "#f1eee8"
+        ]
+      },
+      "rose-link": {
+        "role": "neutral",
+        "displayName": "Rose Link",
+        "canonical": "#f2b9ad",
+        "oklch": "oklch(83.4% 0.069 32.1)",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b2321",
+          "#4e3d3a",
+          "#745a55",
+          "#9c7871",
+          "#c7988f",
+          "#f2b9ad",
+          "#fee9e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; clamp(2.7rem,12.5vw,3.6rem) under 640px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One section title per section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Station, tip, clipping and ticket headings (1.45 to 1.9rem band)."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Vollkorn regular for figure captions, fact names and detail names."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Intro paragraph under a section title, max 52ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; 1rem under 640px."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Fact values, card copy, footer links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and text links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 14px 34px rgba(8,16,11,.32), 0 2px 6px rgba(8,16,11,.18)",
+        "purpose": "Every snow-paper piece: tag, ticket, frames, clippings, help panel."
+      },
+      {
+        "name": "layer-cast",
+        "value": "drop-shadow(0 -4px 7px rgba(10,4,4,.35))",
+        "purpose": "Hero treeline layers cast upward on the sky (CSS filter)."
+      },
+      {
+        "name": "seam-cast",
+        "value": "drop-shadow(0 -3px 5px rgba(0,0,0,.2))",
+        "purpose": "Section treeline edges (CSS filter)."
+      },
+      {
+        "name": "action-lift",
+        "value": "0 6px 16px rgba(0,0,0,.22)",
+        "purpose": "Red buttons at rest."
+      },
+      {
+        "name": "action-lift-hover",
+        "value": "0 10px 22px rgba(0,0,0,.28)",
+        "purpose": "Red buttons on hover, with a 2px rise."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-paper",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "The single house ease for every transition."
+      },
+      {
+        "name": "duration-hover",
+        "value": "0.3s",
+        "purpose": "Button colour, lift and shadow."
+      },
+      {
+        "name": "duration-underline",
+        "value": "0.35s",
+        "purpose": "Nav underline grow."
+      },
+      {
+        "name": "duration-state",
+        "value": "0.4s",
+        "purpose": "Station marker reached, help reveal."
+      },
+      {
+        "name": "duration-reveal",
+        "value": "0.6s",
+        "purpose": "Loader fade-out."
+      },
+      {
+        "name": "parallax-depths",
+        "value": "0.18, 0.1, 0",
+        "purpose": "Far, middle and near hero treeline layers; runs only within the first 1.2 viewports."
+      },
+      {
+        "name": "loader",
+        "value": "1.75s, once per session",
+        "purpose": "Cut-paper tree fills and lights; skipped under reduced motion or with ?nointro."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "static",
+        "purpose": "No loader, no parallax, journey shown complete, transitions 0.01ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "laptop",
+        "value": "1100px"
+      },
+      {
+        "name": "container",
+        "value": "1240px"
+      }
+    ],
+    "elementor": {
+      "globalColors": {
+        "primary": "red",
+        "secondary": "pine",
+        "text": "ink",
+        "accent": "gold",
+        "custom": [
+          "sky",
+          "sky-deep",
+          "red-dark",
+          "pine-far",
+          "pine-light",
+          "night",
+          "snow",
+          "snow-shade",
+          "ink-soft",
+          "on-sky",
+          "on-night",
+          "rose-link"
+        ]
+      },
+      "globalFonts": {
+        "primary": "Vollkorn 600",
+        "secondary": "Vollkorn 400",
+        "text": "Figtree 400",
+        "accent": "Figtree 650"
+      },
+      "customFonts": [
+        "assets/fonts/vollkorn-latin.woff2",
+        "assets/fonts/vollkorn-latin-ext.woff2",
+        "assets/fonts/figtree-latin.woff2",
+        "assets/fonts/figtree-latin-ext.woff2"
+      ],
+      "container": {
+        "contentWidth": "1240px",
+        "sectionPadding": "120px 0 (84px under 640px)",
+        "gutter": "28px per side (18px under 640px)"
+      },
+      "customBreakpoints": {
+        "mobile": 640,
+        "tablet": 900,
+        "laptop": 1100
+      },
+      "treelineEdges": "HTML widget with inline SVG at each section's bottom, filled with the next section's global colour; built-in shape dividers cannot draw the silhouettes."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour: every call to action on snow or pine papers.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Plan your visit <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z\"/></svg></a>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;background:var(--red);color:var(--snow);text-decoration:none;font-family:var(--text);font-weight:650;font-size:.95rem;letter-spacing:.01em;border:0;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)} .ds-btn svg{width:1.05em;height:1.05em} .ds-btn:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)} .ds-btn:active{transform:none} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Nav Action",
+      "kind": "button",
+      "refersTo": "button-nav",
+      "description": "The action inverted to snow paper with red text, for use on cranberry sky.",
+      "html": "<div class=\"ds-sky\"><a class=\"ds-nav-cta\" href=\"#\">Plan your visit</a></div>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-sky{background:var(--sky);padding:24px} .ds-nav-cta{display:inline-block;background:var(--snow);color:var(--red);text-decoration:none;font-family:var(--text);font-weight:700;font-size:.88rem;padding:.7em 1.15em;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .3s var(--ease)} .ds-nav-cta:hover{transform:translateY(-2px)} .ds-nav-cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Red underlined link on snow; rose on pine and night papers.",
+      "html": "<p class=\"ds-p\"><a class=\"ds-link\" href=\"#\">How choosing a tree works</a></p><p class=\"ds-p ds-dark\"><a class=\"ds-link\" href=\"#\">Get to know the farm</a></p>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-p{margin:0;padding:14px 18px;background:var(--snow)} .ds-dark{background:var(--pine)} .ds-link{color:var(--red);font-family:var(--text);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:text-underline-offset .25s var(--ease)} .ds-dark .ds-link{color:var(--rose-link)} .ds-link:hover{text-underline-offset:8px} .ds-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation Band",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Top band laid over the hero sky in snow text, with a growing underline on hover.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-brand\">Bavarian Christmas Trees<small>A family tree farm</small></span><nav class=\"ds-links\"><a href=\"#\">Choose your tree</a><a href=\"#\">Our story</a><a href=\"#\">Tree care</a><a href=\"#\">Visit &amp; contact</a></nav></header>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-nav{display:flex;align-items:center;justify-content:space-between;gap:28px;height:92px;padding:0 28px;background:var(--sky);color:var(--snow)} .ds-brand{font-family:var(--display);font-size:1.3rem;line-height:1} .ds-brand small{display:block;font-family:var(--text);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-top:5px} .ds-links{display:flex;gap:28px;font-family:var(--text);font-size:.9rem} .ds-links a{color:inherit;text-decoration:none;opacity:.85;padding:6px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .35s var(--ease),opacity .2s} .ds-links a:hover,.ds-links a:focus-visible{opacity:1;background-size:100% 1px;outline:none}"
+    },
+    {
+      "name": "Visit Tag",
+      "kind": "card",
+      "refersTo": "visit-tag",
+      "description": "Signature: snow-paper tag with punched notches, a sky-coloured hole and a gold inner frame, holding Where, When, Call and the primary action.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-tag\"><span class=\"ds-hole\"></span><h2>Visit the farm</h2><dl class=\"ds-facts\"><div><dt>Where</dt><dd><span class=\"ds-tbc\">Farm address to be confirmed</span></dd></div><div><dt>When</dt><dd><span class=\"ds-tbc\">Season dates and hours to be confirmed</span></dd></div><div><dt>Call</dt><dd><span class=\"ds-tbc\">Contact to be confirmed</span></dd></div></dl><a class=\"ds-btn\" href=\"#\">Plan your visit</a></div></div>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-tbc{font-style:italic;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px;opacity:.85} .ds-stage{background:var(--sky);padding:48px 40px} .ds-tag{position:relative;max-width:360px;margin:auto;background:var(--snow);color:var(--ink);padding:44px 34px 32px;border-radius:4px;box-shadow:var(--paper-shadow);transform:rotate(1.6deg);transform-origin:50% 0;-webkit-mask:radial-gradient(circle 11px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat} .ds-tag::before{content:'';position:absolute;inset:9px;border:1px solid var(--gold);border-radius:2px;pointer-events:none} .ds-hole{position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sky);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)} .ds-tag h2{margin:0;text-align:center;font-family:var(--display);font-weight:600;font-size:1.75rem;line-height:1.04;letter-spacing:-.015em} .ds-facts{margin:22px 0 24px} .ds-facts div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(20,36,26,.16)} .ds-facts div:last-child{border-bottom:1px solid rgba(20,36,26,.16)} .ds-facts dt{font-family:var(--display);font-size:1.05rem} .ds-facts dd{margin:0;font-family:var(--text);font-size:.92rem;color:var(--ink-soft)} .ds-btn{display:flex;justify-content:center;padding:.95em 1.5em;background:var(--red);color:var(--snow);text-decoration:none;font-family:var(--text);font-weight:650;font-size:.95rem;border-radius:2px;transition:background .3s var(--ease),transform .3s var(--ease)} .ds-btn:hover{background:var(--red-dark);transform:translateY(-2px)} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Photo Frame",
+      "kind": "card",
+      "refersTo": "photo-frame",
+      "description": "Photograph mounted on a snow mat inside a gold line, pinned at -1 degree.",
+      "html": "<div class=\"ds-field\"><figure class=\"ds-frame\"><div class=\"ds-img\"></div><figcaption>The people, the place, and the traditions behind every tree.</figcaption></figure></div>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-field{background:var(--pine);padding:48px} .ds-frame{position:relative;max-width:420px;margin:auto;padding:18px;background:var(--snow);box-shadow:var(--paper-shadow);transform:rotate(-1deg)} .ds-frame::before{content:'';position:absolute;inset:8px;border:1px solid var(--gold);pointer-events:none} .ds-img{aspect-ratio:4/3;background:linear-gradient(#2e5e43,#0b1f15)} .ds-frame figcaption{font-family:var(--display);font-size:1.1rem;color:var(--ink);padding:16px 6px 2px;text-align:center}"
+    },
+    {
+      "name": "Ticket",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Ruled multi-part visit ticket with a gold inset frame and dashed dividers.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-ticket\"><div><h3>Come make a day of it</h3><p><strong>Farm location</strong><span class=\"ds-tbc\">Address to be confirmed</span></p><p><strong>Seasonal hours</strong><span class=\"ds-tbc\">Hours to be confirmed</span></p></div><div class=\"ds-map\"><strong>Find the farm</strong><span>A map link will be added once the address is confirmed.</span></div></div></div>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-tbc{font-style:italic;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px;opacity:.85} .ds-field{background:var(--sky);padding:40px} .ds-ticket{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--snow);color:var(--ink);border-radius:4px;box-shadow:var(--paper-shadow)} .ds-ticket::before{content:'';position:absolute;inset:10px;border:1px solid var(--gold);border-radius:2px;pointer-events:none} .ds-ticket>*{padding:40px 36px} .ds-ticket>*+*{border-left:1px dashed rgba(20,36,26,.3)} .ds-ticket h3{margin:0 0 18px;font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.04} .ds-ticket p{margin:0;padding:12px 0} .ds-ticket strong{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem} .ds-ticket span{font-family:var(--text);font-size:.92rem;color:var(--ink-soft)} .ds-map{display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--snow-shade);border-radius:0 4px 4px 0} .ds-map strong{font-size:1.5rem}"
+    },
+    {
+      "name": "Journey Station Marker",
+      "kind": "chip",
+      "refersTo": "station-marker",
+      "description": "Tag-shaped numbered marker; turns action red once the visitor has reached that step.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-num ds-reached\">1</span><span class=\"ds-num\">2</span><span class=\"ds-num\">3</span><span class=\"ds-num\">4</span></div>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-row{display:flex;gap:18px;padding:24px;background:var(--snow)} .ds-num{display:inline-grid;place-items:center;width:30px;height:38px;font-family:var(--display);font-size:1.05rem;color:var(--ink);background:var(--snow-shade);clip-path:polygon(22% 0,78% 0,100% 18%,100% 100%,0 100%,0 18%);transition:background .4s var(--ease),color .4s var(--ease)} .ds-num:hover,.ds-reached{background:var(--red);color:var(--snow)}"
+    },
+    {
+      "name": "Treeline Edge",
+      "kind": "custom",
+      "refersTo": "treeline-edge",
+      "description": "The seam that closes every section: fir silhouettes cut from the next section's paper (path data copied from the build, cropped).",
+      "html": "<div class=\"ds-sec\"><svg class=\"ds-edge\" viewBox=\"0 0 420 100\" preserveAspectRatio=\"xMidYMax slice\" aria-hidden=\"true\"><path fill=\"#1b4a32\" d=\"M18.7 47.9 L24.8 58.2 L21.5 55.9 L26.9 68.5 L22.4 66.2 L29.0 78.8 L23.3 76.5 L31.0 89.1 L24.3 86.8 L33.1 99.4 L20.7 99.4 L20.7 105.2 L16.7 105.2 L16.7 99.4 L4.4 99.4 L13.2 86.8 L6.4 89.1 L14.1 76.5 L8.5 78.8 L15.1 66.2 L10.6 68.5 L16.0 55.9 L12.6 58.2ZM53.3 51.4 L58.4 62.7 L55.6 60.2 L60.4 74.0 L56.5 71.5 L62.4 85.3 L57.4 82.8 L64.4 96.5 L55.3 96.5 L55.3 101.9 L51.3 101.9 L51.3 96.5 L42.1 96.5 L49.2 82.8 L44.1 85.3 L50.1 71.5 L46.1 74.0 L51.0 60.2 L48.1 62.7ZM81.3 25.4 L90.0 39.8 L85.2 36.6 L93.0 54.2 L86.5 51.1 L96.0 68.6 L87.9 65.5 L99.0 83.1 L89.2 79.9 L102.0 97.5 L84.2 97.5 L84.2 104.9 L78.4 104.9 L78.4 97.5 L60.6 97.5 L73.3 79.9 L63.5 83.1 L74.6 65.5 L66.5 68.6 L76.0 51.1 L69.5 54.2 L77.3 36.6 L72.5 39.8ZM175.8 22.1 L183.6 36.9 L179.3 33.6 L186.3 51.7 L180.5 48.4 L188.9 66.5 L181.7 63.2 L191.6 81.3 L182.9 78.0 L194.2 96.1 L178.4 96.1 L178.4 103.7 L173.2 103.7 L173.2 96.1 L157.4 96.1 L168.7 78.0 L160.0 81.3 L169.9 63.2 L162.7 66.5 L171.1 48.4 L165.3 51.7 L172.3 33.6 L168.0 36.9ZM241.1 43.9 L246.7 52.5 L243.6 50.6 L248.4 61.0 L244.4 59.2 L250.1 69.6 L245.1 67.7 L251.8 78.2 L245.9 76.3 L253.5 86.7 L246.7 84.8 L255.2 95.3 L243.1 95.3 L243.1 101.1 L239.1 101.1 L239.1 95.3 L227.0 95.3 L235.5 84.8 L228.7 86.7 L236.3 76.3 L230.4 78.2 L237.0 67.7 L232.1 69.6 L237.8 59.2 L233.8 61.0 L238.6 50.6 L235.5 52.5ZM280.8 55.2 L286.6 66.4 L283.4 63.9 L288.9 77.5 L284.5 75.1 L291.2 88.6 L285.5 86.2 L293.5 99.7 L282.8 99.7 L282.8 105.1 L278.8 105.1 L278.8 99.7 L268.0 99.7 L276.1 86.2 L270.3 88.6 L277.1 75.1 L272.6 77.5 L278.1 63.9 L274.9 66.4ZM304.7 11.3 L314.7 28.7 L309.2 24.9 L318.1 46.2 L310.7 42.3 L321.6 63.6 L312.3 59.8 L325.0 81.1 L313.8 77.2 L328.4 98.6 L308.0 98.6 L308.0 107.1 L301.3 107.1 L301.3 98.6 L280.9 98.6 L295.5 77.2 L284.3 81.1 L297.0 59.8 L287.7 63.6 L298.6 42.3 L291.2 46.2 L300.1 24.9 L294.6 28.7ZM392.8 61.7 L396.4 68.9 L394.4 67.3 L397.6 76.1 L395.0 74.5 L398.8 83.3 L395.5 81.7 L400.0 90.4 L396.1 88.9 L401.2 97.6 L394.8 97.6 L394.8 102.3 L390.8 102.3 L390.8 97.6 L384.5 97.6 L389.6 88.9 L385.7 90.4 L390.2 81.7 L386.9 83.3 L390.7 74.5 L388.1 76.1 L391.2 67.3 L389.3 68.9ZM-10 93 L430 93 L430 110 L-10 110Z\"/></svg></div>",
+      "css": ":host{--sky:#7a1f24;--red:#b3262b;--red-dark:#8f1d22;--pine:#1b4a32;--night:#0b1f15;--snow:#f1e6cf;--snow-shade:#e6d6b6;--gold:#c79a3e;--ink:#14241a;--ink-soft:#405246;--rose-link:#f2b9ad;--ease:cubic-bezier(.16,1,.3,1);--paper-shadow:0 14px 34px rgba(8,16,11,.32),0 2px 6px rgba(8,16,11,.18);--display:'Vollkorn',Georgia,serif;--text:'Figtree',system-ui,sans-serif} .ds-sec{background:var(--snow);padding-top:40px} .ds-edge{display:block;width:100%;height:100px;filter:drop-shadow(0 -3px 5px rgba(0,0,0,.2))}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Farm Told in Cut Paper",
+    "overview": "The site is an Alpine Scherenschnitt: layered silhouettes cut from a handful of coloured papers, with knife edges and no strokes. Trees, paths, families, the stump, the truck and the moon are all solid cut shapes; detail comes from negative space, never from outlines. One continuous cut-paper treeline runs down the page. Every section closes on a row of fir silhouettes cut from the next section's paper, so the visitor is always walking from one stand of trees into the next.\n\nContent sits on snow paper laid over the field: a visit tag hanging on a red string, a ruled ticket, photographs mounted on a snow mat inside a thin gold frame, scrapbook clippings. These pieces are pinned slightly crooked (about 1 to 1.6 degrees) and lifted by a soft paper shadow, so they read as real paper. The type pairs Vollkorn, a sturdy German book face, for anything said in the farm's voice with Figtree, a plain sans, for facts, steps and actions. Density is generous and slow. Sections breathe at 120px, and the page never turns into a grid of cards.\n\nFacts that are still unconfirmed are shown openly as placeholders (italic, dotted underline), never invented. That treatment belongs to the system until the farm confirms the details.",
+    "keyCharacteristics": [
+      "Solid cut-paper silhouettes with knife edges; never outlined line art.",
+      "A treeline edge closes every section in the next section's paper.",
+      "At most two papers in a field; snow-paper pieces lie on top of it.",
+      "One red carries every action; gold appears only as thin frames.",
+      "Content pieces pinned slightly askew under a soft paper shadow.",
+      "Vollkorn for the farm's voice, Figtree for the facts."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Action red is reserved for things you can act on or a sign of progress (the tag, the reached station). Cranberry sky is a paper, not an action, and red is never placed on sky (1.58:1). On sky the action becomes a snow button with red text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Paper Field Rule",
+        "body": "A section's field is at most two papers: its own background plus one treeline family. Snow-paper pieces (tag, ticket, frame, clipping) are laid on top and do not count. The pine family counts as one paper in three tones.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Thread Rule",
+        "body": "Gold is only ever a 1px inset frame line or the star on the brand mark. It is never a fill, a heading, or body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Vollkorn speaks for the farm (headings, names, captions). Figtree carries facts, steps and actions. Never set a button or a fact value in the serif, and never set a heading in the sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "Headings, buttons and links are in sentence case. There are no uppercase tracked labels above headings. The only uppercase tracked text is the brand lockup's tagline under the wordmark.",
+        "section": "typography"
+      },
+      {
+        "name": "The Treeline Seam Rule",
+        "body": "Sections never meet on a straight line. Each section closes on a 100px cut-paper treeline filled with the paper of the section below, with a soft upward shadow. The Visit section closes onto the footer's night paper the same way, at 120px.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Not Light Rule",
+        "body": "Shadows only say that one paper lies on another. They are always soft, always cast down or up, and always tinted toward the dark pine or sky ink, never a flat grey glow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pinned Askew Rule",
+        "body": "Snow-paper pieces that stand alone are pinned slightly off true: the visit tag at +1.6 degrees, photo frames at -1 degree, clippings at -1.2 and +1.4 degrees. Grids, tickets and buttons stay square.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every illustration as solid filled silhouettes in the papers above, with detail cut out as negative space.",
+      "**Do** close each section with a 100px treeline edge in the next section's paper.",
+      "**Do** keep a section's field to two papers and lay snow-paper pieces on top of it.",
+      "**Do** put every action in action red with snow text, inverting to snow with red text on cranberry sky.",
+      "**Do** frame snow-paper pieces with a single 1px gold line inset 8 to 10px.",
+      "**Do** pin free-standing paper pieces 1 to 1.6 degrees off true under the paper-lift shadow.",
+      "**Do** move with the house ease `cubic-bezier(.16,1,.3,1)`: 0.3s for hovers, 0.4 to 0.6s for reveals. Hero layers parallax once, at depths 0.18, 0.1 and 0. Under reduced motion everything is static, with no loader and the journey shown complete.",
+      "**Do** show unconfirmed facts with the placeholder treatment rather than inventing them."
+    ],
+    "donts": [
+      "**Don't** outline shapes. A stroke is allowed only where it reads as a cut or a thread: the snow trail through the ground, the rings in the stump, the tag's red string.",
+      "**Don't** put red text or red buttons on cranberry sky (1.58:1).",
+      "**Don't** use gold as a fill, a heading colour or body text.",
+      "**Don't** use hard offset shadows, glows or neutral-grey drop shadows.",
+      "**Don't** round paper pieces beyond 4px or use pill shapes.",
+      "**Don't** set uppercase tracked kickers or eyebrows above headings.",
+      "**Don't** fall back to a photo hero with cream sections and an icon strip; the cut-paper scene is the hero."
+    ]
+  }
+}
