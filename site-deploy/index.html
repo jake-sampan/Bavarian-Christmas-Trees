@@ -608,6 +608,39 @@ section{padding:96px 0}
  section.cta-strip{padding:34px 0}
  .help-panel{width:min(260px,calc(100vw - 44px))}
 }
+
+/* ============ gallery: framed photos drifting past ============ */
+.gallery{background:var(--night);color:var(--snow);padding:24px 0 110px;overflow:hidden}
+.gallery-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:44px}
+.gallery-head h2{font-size:clamp(2.1rem,3.6vw,3.2rem)}
+.gallery-head p{color:var(--on-night);max-width:46ch}
+.g-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);padding:18px 0 26px}
+.g-marquee:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.g-track{display:flex;width:max-content;animation:g-drift 140s linear infinite}
+.g-marquee:hover .g-track,.g-marquee:focus-within .g-track{animation-play-state:paused}
+@keyframes g-drift{to{transform:translateX(-50%)}}
+.g-row{display:flex;align-items:center;gap:34px;list-style:none;margin:0;padding:0 34px 0 0}
+.g-row li{flex:none;transform:rotate(var(--r));transition:transform .5s var(--ease)}
+.g-row li:hover{transform:rotate(0) translateY(-8px) scale(1.03)}
+.g-frame{position:relative;margin:0;padding:10px 10px 34px;background:var(--snow);box-shadow:var(--paper-shadow)}
+.g-frame::before{content:"";position:absolute;inset:5px 5px 28px;border:1px solid var(--gold);pointer-events:none}
+.g-frame img{display:block;height:300px;width:auto}
+@media (prefers-reduced-motion:reduce){
+ .g-track{animation:none}
+ .g-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+ .g-row[aria-hidden="true"]{display:none}
+}
+@media (max-width:900px){
+ .gallery-head{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
+ .gallery{padding-bottom:80px}
+}
+@media (max-width:640px){
+ .g-frame{padding:8px 8px 26px}
+ .g-frame::before{inset:4px 4px 21px}
+ .g-frame img{height:210px}
+ .g-row{gap:22px;padding-right:22px}
+ .g-track{animation-duration:105s}
+}
 </style>
 </head>
 <body>
@@ -770,6 +803,19 @@ section{padding:96px 0}
  </div>
 </section>
 
+
+<section class="gallery on-dark" aria-labelledby="gallery-title">
+ <div class="wrap gallery-head">
+  <h2 id="gallery-title">Memories made in our rows</h2>
+  <p>Every season, families find their tree here and take home a little Christmas magic.</p>
+ </div>
+ <div class="g-marquee" role="region" aria-label="Photos of families at the farm" tabindex="0">
+  <div class="g-track">
+   <ul class="g-row"><li style="--r:-2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-01.webp" alt="A family of four beside the cedar they chose at the farm" loading="lazy" width="438" height="599"></figure></li><li style="--r:1.5deg"><figure class="g-frame"><img src="assets/images/gallery/visit-02.webp" alt="A family with their tree loaded on the back of a red pickup" loading="lazy" width="440" height="515"></figure></li><li style="--r:-1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-03.webp" alt="A mother and daughter beside their car, a netted tree strapped on the roof" loading="lazy" width="438" height="561"></figure></li><li style="--r:2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-04.webp" alt="A young family kneeling with their toddler among the trees" loading="lazy" width="694" height="758"></figure></li><li style="--r:-1.5deg"><figure class="g-frame"><img src="assets/images/gallery/visit-05.webp" alt="A couple with their two golden retrievers in the rows" loading="lazy" width="686" height="785"></figure></li><li style="--r:1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-06.webp" alt="Three generations with a toddler among the trees" loading="lazy" width="686" height="736"></figure></li><li style="--r:-2.2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-07.webp" alt="A couple posing together among the trees" loading="lazy" width="684" height="853"></figure></li><li style="--r:1.6deg"><figure class="g-frame"><img src="assets/images/gallery/visit-08.webp" alt="A young family in holiday sweaters among the trees" loading="lazy" width="680" height="858"></figure></li><li style="--r:-0.8deg"><figure class="g-frame"><img src="assets/images/gallery/visit-09.webp" alt="A girl hanging a silver ornament on her tree at home" loading="lazy" width="716" height="900"></figure></li><li style="--r:2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-10.webp" alt="A girl in a green dress running to her parents through the rows" loading="lazy" width="687" height="871"></figure></li><li style="--r:-1.4deg"><figure class="g-frame"><img src="assets/images/gallery/visit-11.webp" alt="A family laughing as the children run through the field" loading="lazy" width="683" height="850"></figure></li><li style="--r:1.8deg"><figure class="g-frame"><img src="assets/images/gallery/visit-12.webp" alt="A couple holding their baby daughter with their son on his dad's shoulders" loading="lazy" width="1107" height="900"></figure></li><li style="--r:-1.2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-13.webp" alt="Parents pulling their two little ones through the field in a red wagon" loading="lazy" width="1309" height="837"></figure></li><li style="--r:2.1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-14.webp" alt="A young family with their baby in front of a tall cedar" loading="lazy" width="684" height="862"></figure></li><li style="--r:-1.7deg"><figure class="g-frame"><img src="assets/images/gallery/visit-15.webp" alt="A couple sharing a smile in a quiet row of trees" loading="lazy" width="692" height="817"></figure></li><li style="--r:1.2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-16.webp" alt="A family swinging their daughter between them as they walk toward the trees" loading="lazy" width="1112" height="789"></figure></li><li style="--r:-2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-17.webp" alt="An expecting couple among the trees in the golden afternoon light" loading="lazy" width="665" height="900"></figure></li><li style="--r:1.4deg"><figure class="g-frame"><img src="assets/images/gallery/visit-18.webp" alt="A mother and her little boy sitting beside a young cedar" loading="lazy" width="665" height="900"></figure></li><li style="--r:-1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-19.webp" alt="A family of three on a plaid blanket in front of a big cedar" loading="lazy" width="1227" height="883"></figure></li></ul>
+   <ul class="g-row" aria-hidden="true"><li style="--r:-2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-01.webp" alt="" loading="lazy" width="438" height="599"></figure></li><li style="--r:1.5deg"><figure class="g-frame"><img src="assets/images/gallery/visit-02.webp" alt="" loading="lazy" width="440" height="515"></figure></li><li style="--r:-1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-03.webp" alt="" loading="lazy" width="438" height="561"></figure></li><li style="--r:2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-04.webp" alt="" loading="lazy" width="694" height="758"></figure></li><li style="--r:-1.5deg"><figure class="g-frame"><img src="assets/images/gallery/visit-05.webp" alt="" loading="lazy" width="686" height="785"></figure></li><li style="--r:1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-06.webp" alt="" loading="lazy" width="686" height="736"></figure></li><li style="--r:-2.2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-07.webp" alt="" loading="lazy" width="684" height="853"></figure></li><li style="--r:1.6deg"><figure class="g-frame"><img src="assets/images/gallery/visit-08.webp" alt="" loading="lazy" width="680" height="858"></figure></li><li style="--r:-0.8deg"><figure class="g-frame"><img src="assets/images/gallery/visit-09.webp" alt="" loading="lazy" width="716" height="900"></figure></li><li style="--r:2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-10.webp" alt="" loading="lazy" width="687" height="871"></figure></li><li style="--r:-1.4deg"><figure class="g-frame"><img src="assets/images/gallery/visit-11.webp" alt="" loading="lazy" width="683" height="850"></figure></li><li style="--r:1.8deg"><figure class="g-frame"><img src="assets/images/gallery/visit-12.webp" alt="" loading="lazy" width="1107" height="900"></figure></li><li style="--r:-1.2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-13.webp" alt="" loading="lazy" width="1309" height="837"></figure></li><li style="--r:2.1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-14.webp" alt="" loading="lazy" width="684" height="862"></figure></li><li style="--r:-1.7deg"><figure class="g-frame"><img src="assets/images/gallery/visit-15.webp" alt="" loading="lazy" width="692" height="817"></figure></li><li style="--r:1.2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-16.webp" alt="" loading="lazy" width="1112" height="789"></figure></li><li style="--r:-2deg"><figure class="g-frame"><img src="assets/images/gallery/visit-17.webp" alt="" loading="lazy" width="665" height="900"></figure></li><li style="--r:1.4deg"><figure class="g-frame"><img src="assets/images/gallery/visit-18.webp" alt="" loading="lazy" width="665" height="900"></figure></li><li style="--r:-1deg"><figure class="g-frame"><img src="assets/images/gallery/visit-19.webp" alt="" loading="lazy" width="1227" height="883"></figure></li></ul>
+  </div>
+ </div>
+</section>
 
 <section class="cta-strip" aria-labelledby="strip-title">
  <div class="wrap strip-inner">
