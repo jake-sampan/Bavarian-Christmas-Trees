@@ -598,6 +598,18 @@ section{padding:120px 0}
 .how .station h3{font-size:1.4rem;margin:10px 20px 6px}
 .how .station p{margin:0 20px;max-width:none;font-size:.93rem}
 .how .journey-foot{margin-top:36px}
+/* scene and cards read as one route: numbered tags above each scene step, cards sitting on the trail's ground */
+.scene-mark line{stroke:#f1e6cf;stroke-width:3;stroke-dasharray:2 6;stroke-linecap:round;opacity:.9}
+.scene-mark path{fill:var(--snow-shade);transition:fill .4s var(--ease)}
+.scene-mark text{font-family:var(--display);font-size:19px;font-weight:600;fill:var(--ink);transition:fill .4s var(--ease)}
+.scene-mark .mk{scale:1.35;transition:translate .35s var(--ease)}
+.scene-mark.reached path{fill:var(--red)}
+.scene-mark.reached text{fill:var(--snow)}
+.scene-mark.hl .mk{translate:0 -10px}
+@media (min-width:901px){
+ .how .scene{z-index:0}
+ .how .stations{position:relative;z-index:1;margin-top:calc(min(1480px,100vw) * -34 / 1600);padding-inline:22px}
+}
 .ways{background:var(--snow-shade);padding-top:90px}
 .way{background:var(--snow)}
 .way-kind{position:absolute;top:22px;right:24px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
@@ -645,11 +657,6 @@ section{padding:120px 0}
 .footer .brand-logo{display:block;height:84px;width:auto}
 @media (max-width:900px){.footer .brand-logo{height:68px}}
 .hero-photo img[src*="family-tree"]{object-position:50% 62%}
-.how .stations-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;padding-top:90px;margin-bottom:40px}
-.how .stations-head h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1}
-.how .stations-head p{color:var(--ink-soft);max-width:46ch}
-@media (max-width:1024px){.how .stations-head{padding-top:60px}}
-@media (max-width:900px){.how .stations-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}}
 /* hero treeline: rows sway as if a breeze is moving through them */
 @keyframes tree-sway{0%,100%{transform:skewX(0)}22%{transform:skewX(calc(var(--sway) * -1))}40%{transform:skewX(calc(var(--sway) * -.35))}58%{transform:skewX(calc(var(--sway) * -.8))}78%{transform:skewX(calc(var(--sway) * .15))}}
 @media (prefers-reduced-motion:no-preference){
@@ -796,15 +803,16 @@ section{padding:96px 0}
     <circle cx="1360" cy="240" r="13"/><circle cx="1448" cy="240" r="13"/>
    </g>
    <g fill="#f1e6cf"><circle cx="1360" cy="240" r="4.5"/><circle cx="1448" cy="240" r="4.5"/><path d="M1405 199 h22 l12 13 h-34z"/></g>
+   <!-- step tags: the same numbered tags as the cards below -->
+   <g class="scene-mark" transform="translate(205 112)"><line x1="0" y1="21" x2="0" y2="68"/><g class="mk"><path d="M-8.4 -19 L8.4 -19 L15 -12.2 L15 19 L-15 19 L-15 -12.2Z"/><text y="7" text-anchor="middle">1</text></g></g>
+   <g class="scene-mark" transform="translate(625 112)"><line x1="0" y1="21" x2="0" y2="38"/><g class="mk"><path d="M-8.4 -19 L8.4 -19 L15 -12.2 L15 19 L-15 19 L-15 -12.2Z"/><text y="7" text-anchor="middle">2</text></g></g>
+   <g class="scene-mark" transform="translate(1010 112)"><line x1="0" y1="21" x2="0" y2="88"/><g class="mk"><path d="M-8.4 -19 L8.4 -19 L15 -12.2 L15 19 L-15 19 L-15 -12.2Z"/><text y="7" text-anchor="middle">3</text></g></g>
+   <g class="scene-mark" transform="translate(1405 112)"><line x1="0" y1="21" x2="0" y2="78"/><g class="mk"><path d="M-8.4 -19 L8.4 -19 L15 -12.2 L15 19 L-15 19 L-15 -12.2Z"/><text y="7" text-anchor="middle">4</text></g></g>
    <!-- your tag travelling the trail -->
    <g id="scene-walker" transform="translate(-40 372)">
     <g transform="scale(1.35)"><path fill="#b3262b" d="M-8 -14 L8 -14 L11 -9 L11 15 L-11 15 L-11 -9Z"/><circle cy="-8" r="2.6" fill="#f1e6cf"/></g>
    </g>
   </svg>
- </div>
- <div class="wrap stations-head">
-  <h3>Your visit, step by step</h3>
-  <p>From the first walk down the rows to the drive home, here&rsquo;s what to expect when you come to the farm.</p>
  </div>
  <ol class="stations wrap">
   <li class="station"><img src="assets/images/farm-field.webp" alt="Rows of Christmas trees growing in the farm's field" loading="lazy" width="640" height="480"><span class="station-num">1</span><h3>Walk the rows</h3><p>Bring the family and wander our fields. Take your time; there are trees of every size.</p></li>
@@ -1147,12 +1155,13 @@ section{padding:96px 0}
 /* how it works: your red tag walks the route as you scroll and lights each step it reaches */
 (function(){
  const trail=document.getElementById('scene-trail'),walker=document.getElementById('scene-walker'),scene=document.querySelector('.scene');if(!trail||!scene)return;
- const stations=[...document.querySelectorAll('.station')],len=trail.getTotalLength(),marks=[.14,.39,.64,.88],still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tk=false;
+ const stations=[...document.querySelectorAll('.station')],tags=[...scene.querySelectorAll('.scene-mark')],len=trail.getTotalLength(),marks=[.14,.39,.64,.88],still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tk=false;
  function f(){tk=false;
   if(scene.offsetParent){const r=scene.getBoundingClientRect();let p=still?1:(innerHeight*.8-r.top)/(r.height+innerHeight*.35);p=Math.min(1,Math.max(0,p));
    const pt=trail.getPointAtLength(.03*len+p*.9*len);walker.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${(pt.y-6).toFixed(1)})`);
-   stations.forEach((s,i)=>s.classList.toggle('reached',p>=marks[i]-.04))}
+   stations.forEach((s,i)=>{const on=p>=marks[i]-.04;s.classList.toggle('reached',on);tags[i]&&tags[i].classList.toggle('reached',on)})}
   else stations.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle('reached',b.top<innerHeight*.7)})}
+ stations.forEach((s,i)=>{const t=tags[i];if(!t)return;['pointerenter','focusin'].forEach(e=>s.addEventListener(e,()=>t.classList.add('hl')));['pointerleave','focusout'].forEach(e=>s.addEventListener(e,()=>t.classList.remove('hl')))});
  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
 })();
 /* FAQs: one answer open at a time */
