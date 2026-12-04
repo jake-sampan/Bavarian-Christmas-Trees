@@ -96,6 +96,9 @@ section[tabindex="-1"]:focus{outline:none}
 /* the visit tag hangs from a jute rope and swings from the rope's top, like a bell */
 .tag-wrap{position:relative;margin-top:-40px;--tilt:0deg;--amp:.32;--dir:1;transform-origin:50% -136px}
 .tag-wrap.swing{animation:tag-swing 2.8s var(--delay,0s) both}
+.tag-wrap .hang-short,.tag-wrap .hang-nail{display:none}
+.tag-wrap .hang-short{position:absolute;left:50%;top:-34px;width:16px;height:58px;margin-left:-8px;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
+.tag-wrap .hang-nail{position:absolute;left:50%;top:-41px;width:14px;height:14px;margin-left:-7px;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4efe4 0 14%,#b9b3a6 38%,#6f6a60 78%,#4a463f);box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -1px 1px rgba(0,0,0,.35)}
 .tag-wrap .hang-rope{position:absolute;left:50%;top:-136px;width:22px;height:162px;margin-left:-11px;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
 .tag h2{font-size:1.75rem;text-align:center}
 .tag-sub{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:6px}
@@ -340,6 +343,8 @@ section{padding:120px 0}
  .hero-inner{grid-template-columns:1fr;padding-top:140px;padding-bottom:260px;gap:80px}
  .tag-wrap{max-width:420px}
  .tag-wrap .hang-rope{display:none}
+ .tag-wrap .hang-short,.tag-wrap .hang-nail{display:block}
+ .tag-wrap{transform-origin:50% -34px}
  .journey-head,.story-grid,.community-grid,.care-grid{grid-template-columns:1fr;gap:44px}
  .scene{display:none}
  .stations{grid-template-columns:1fr;gap:0;padding-inline:28px;max-width:560px;position:relative}
@@ -384,7 +389,7 @@ section{padding:120px 0}
  .footer-main{grid-template-columns:1fr;gap:34px}
  .footer-bottom{flex-direction:column}
  .help-btn .label{display:none}
- .help-btn{padding:12px}
+ .help-btn{width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -581,6 +586,12 @@ section{padding:96px 0}
  section.cta-strip{padding:34px 0}
  .help-panel{width:min(260px,calc(100vw - 44px))}
 }
+/* tablet and phone: each family tag hangs from its own nail on a short rope */
+@media (max-width:1100px){
+ .garland li,.garland li:nth-child(n){padding-top:30px}
+ .garland .tag-rope,.garland li:nth-child(n) .tag-rope{display:block;top:0;height:47px}
+ .garland li::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4efe4 0 14%,#b9b3a6 38%,#6f6a60 78%,#4a463f);box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -1px 1px rgba(0,0,0,.35)}
+}
 </style>
 </head>
 <body>
@@ -760,7 +771,7 @@ section{padding:96px 0}
   <a href="https://www.facebook.com/bavarianchristmastrees/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6c0-.8.4-1.2 1.3-1.2H17V1.2L14.4 1C11.4 1 10 2.8 10 5.5V8H7v3.6h3V23h4V11.6h3l.5-3.6z"/></svg>Message us <span>on Facebook</span><span class="sr-only"> (opens in a new tab)</span></a>
  </div>
  <button class="help-btn" aria-expanded="false" aria-controls="help-panel">
-  <svg viewBox="0 0 32 38" aria-hidden="true"><g transform="translate(0,6)"><path d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
+  <svg viewBox="0 0 32 38" aria-hidden="true"><g transform="translate(0,2)"><path d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
   <span class="label">Questions?</span><span class="sr-only"> Contact options</span>
  </button>
 </div>
@@ -871,6 +882,11 @@ section{padding:96px 0}
   /* draw it horizontally, then turn it upright */
   svg.innerHTML=`<defs>${JUTE}</defs><g transform="translate(11 0) rotate(90)">`+rope(0,162,()=>0,()=>0,12)+`</g>`;
   wrap.prepend(svg);
+  /* tablet and phone: a short rope from a nail instead */
+  const short=makeSvg('hang-short');short.setAttribute('viewBox','0 0 16 58');
+  short.innerHTML=`<defs>${JUTE}</defs><g transform="translate(8 0) rotate(90)">`+rope(0,58,()=>0,()=>0,9)+`</g>`;
+  const nail=document.createElement('span');nail.className='hang-nail';nail.setAttribute('aria-hidden','true');
+  wrap.prepend(short,nail);
  }
 
  /* menu tag: a short rope from the top edge of the screen */
@@ -965,6 +981,40 @@ section{padding:96px 0}
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
  bar.addEventListener('focusin',()=>bar.classList.remove('away'));
  update();
+})();
+</script>
+<script>
+/* Snow in the mobile menu: the same soft flakes as the hero, falling behind the links and treeline.
+   Runs only while the menu is open; none with reduced motion. */
+(function(){
+ const nav=document.getElementById('navlinks');if(!nav||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const st=document.createElement('style');
+ st.textContent='.menu-snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.navlinks>a{position:relative;z-index:1}';
+ document.head.appendChild(st);
+ const c=document.createElement('canvas');c.className='menu-snow';c.setAttribute('aria-hidden','true');nav.prepend(c);
+ const ctx=c.getContext('2d');let w=0,h=0,flakes=[],run=false,raf=0,last=0;
+ const make=y=>({x:Math.random()*w,y:y??Math.random()*h,r:.8+Math.random()*1.9,s:.3+Math.random()*.6,a:.35+Math.random()*.5,p:Math.random()*6.28,sw:.3+Math.random()*.6});
+ function size(){
+  const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  flakes=Array.from({length:Math.round(Math.min(50,Math.max(24,w/12)))},()=>make());
+ }
+ function tick(t){
+  const dt=Math.min(3,(t-last)/16.7||1);last=t;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#f1e6cf';
+  for(const f of flakes){
+   f.p+=.012*dt;f.y+=f.s*dt;f.x+=Math.sin(f.p)*f.sw*.4*dt;
+   if(f.y>h+4)Object.assign(f,make(-4));
+   if(f.x<-4)f.x=w+4;else if(f.x>w+4)f.x=-4;
+   ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+  }
+  if(run)raf=requestAnimationFrame(tick);
+ }
+ const start=()=>{if(run)return;if(w!==innerWidth||h!==innerHeight)size();run=true;last=performance.now();raf=requestAnimationFrame(tick)};
+ const stop=()=>{run=false;cancelAnimationFrame(raf)};
+ const sync=()=>nav.classList.contains('open')&&!document.hidden?start():stop();
+ new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',sync);
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(run)size()},150)});
 })();
 </script>
 </body>

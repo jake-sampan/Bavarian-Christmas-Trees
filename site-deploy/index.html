@@ -99,6 +99,9 @@ section[tabindex="-1"]:focus{outline:none}
 /* the visit tag hangs from a jute rope and swings from the rope's top, like a bell */
 .tag-wrap{position:relative;margin-top:-40px;--tilt:0deg;--amp:.32;--dir:1;transform-origin:50% -136px}
 .tag-wrap.swing{animation:tag-swing 2.8s var(--delay,0s) both}
+.tag-wrap .hang-short,.tag-wrap .hang-nail{display:none}
+.tag-wrap .hang-short{position:absolute;left:50%;top:-34px;width:16px;height:58px;margin-left:-8px;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
+.tag-wrap .hang-nail{position:absolute;left:50%;top:-41px;width:14px;height:14px;margin-left:-7px;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4efe4 0 14%,#b9b3a6 38%,#6f6a60 78%,#4a463f);box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -1px 1px rgba(0,0,0,.35)}
 .tag-wrap .hang-rope{position:absolute;left:50%;top:-136px;width:22px;height:162px;margin-left:-11px;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
 .tag h2{font-size:1.75rem;text-align:center}
 .tag-sub{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:6px}
@@ -178,6 +181,18 @@ section{padding:120px 0}
 /* square video window, cropped to fill */
 .frame-video{aspect-ratio:1/1;overflow:hidden;background:var(--night);position:relative;z-index:1}
 .frame-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 66%}
+/* center play button: lifts on hover, presses in on click */
+.frame-video::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(11,31,21,.32),rgba(11,31,21,0) 62%);pointer-events:none;transition:opacity .3s}
+.frame-video.is-playing::after{opacity:0}
+.vid-play{position:absolute;z-index:2;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--snow);color:var(--pine);cursor:pointer;box-shadow:0 0 0 7px rgba(241,230,207,.3),0 12px 26px rgba(0,0,0,.4);transition:transform .3s var(--ease),box-shadow .3s var(--ease),opacity .25s;-webkit-tap-highlight-color:transparent}
+.vid-play svg{display:block;width:34px;height:34px;fill:currentColor}
+.vid-play[hidden]{display:none}
+@media (hover:hover){.vid-play:hover{transform:scale(1.08);box-shadow:0 0 0 11px rgba(241,230,207,.34),0 16px 32px rgba(0,0,0,.45)}}
+.vid-play:active{transform:scale(.9);box-shadow:0 0 0 4px rgba(241,230,207,.3),0 5px 12px rgba(0,0,0,.4);transition-duration:.08s}
+.vid-play:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.frame-video.is-playing .vid-play{opacity:0;transform:scale(.8);pointer-events:none}
+@media (max-width:640px){.vid-play{width:68px;height:68px;margin:-34px 0 0 -34px}.vid-play svg{width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){.vid-play{transition:none}}
 .frame figcaption{font-family:var(--display);font-size:1.1rem;color:var(--ink);padding:16px 6px 2px;text-align:center}
 
 /* ============ reviews: real Google reviews, 5 stars, quoted as written ============ */
@@ -386,6 +401,8 @@ section{padding:120px 0}
  .hero-inner{grid-template-columns:1fr;padding-top:140px;padding-bottom:260px;gap:80px}
  .tag-wrap{max-width:420px}
  .tag-wrap .hang-rope{display:none}
+ .tag-wrap .hang-short,.tag-wrap .hang-nail{display:block}
+ .tag-wrap{transform-origin:50% -34px}
  .journey-head,.story-grid,.community-grid,.care-grid{grid-template-columns:1fr;gap:44px}
  .scene{display:none}
  .stations{grid-template-columns:1fr;gap:0;padding-inline:28px;max-width:560px;position:relative}
@@ -427,7 +444,7 @@ section{padding:120px 0}
  .footer-main{grid-template-columns:1fr;gap:34px}
  .footer-bottom{flex-direction:column}
  .help-btn .label{display:none}
- .help-btn{padding:12px}
+ .help-btn{width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -519,6 +536,12 @@ section{padding:120px 0}
  .garland li>div{padding:28px 10px 16px}
  .garland strong{font-size:1rem}
  .garland span{font-size:.78rem}
+}
+/* tablet and phone: each tag hangs from its own nail on a short rope */
+@media (max-width:1100px){
+ .garland li,.garland li:nth-child(n){padding-top:30px}
+ .garland .tag-rope,.garland li:nth-child(n) .tag-rope{display:block;top:0;height:47px}
+ .garland li::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4efe4 0 14%,#b9b3a6 38%,#6f6a60 78%,#4a463f);box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -1px 1px rgba(0,0,0,.35)}
 }
 
 /* ============ Dec 2026 feedback: sitewide ============ */
@@ -735,9 +758,10 @@ section{padding:96px 0}
    <a class="link" href="our-story.html">Get to know the farm</a>
   </div>
   <figure class="frame" style="margin:0">
-   <!-- Robert Camacho's intro video, saved from a Facebook reel (1538920286779897). Portrait 1080x1920, cropped to a square; confirm the original file with Robert before launch. -->
+   <!-- Robert Camacho's intro video, saved from a Facebook reel (1538920286779897). Re-encoded to H.264/AAC 720x1280 (plays on iPhone/Safari), trimmed to 29.8s before the closing card, cropped to fit the frame; confirm the original file with Robert before launch. -->
    <div class="frame-video">
-    <video src="videos/facebook-reel-1538920286779897.mp4#t=0.1,29.8" data-end="29.8" controls playsinline preload="metadata" aria-label="Robert Camacho introduces Bavarian Christmas Tree Farm"></video>
+    <video src="videos/robert-camacho-intro.mp4" poster="assets/images/robert-video-poster.webp" data-end="29.8" controls playsinline preload="metadata" aria-label="Robert Camacho introduces Bavarian Christmas Tree Farm"></video>
+    <button class="vid-play" type="button" aria-label="Play Robert's video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg></button>
    </div>
    <figcaption>Meet Robert Camacho, who grows every tree on the farm with his family.</figcaption>
   </figure>
@@ -862,7 +886,7 @@ section{padding:96px 0}
   <a href="https://www.facebook.com/bavarianchristmastrees/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6c0-.8.4-1.2 1.3-1.2H17V1.2L14.4 1C11.4 1 10 2.8 10 5.5V8H7v3.6h3V23h4V11.6h3l.5-3.6z"/></svg>Message us <span>on Facebook</span><span class="sr-only"> (opens in a new tab)</span></a>
  </div>
  <button class="help-btn" aria-expanded="false" aria-controls="help-panel">
-  <svg viewBox="0 0 32 38" aria-hidden="true"><g transform="translate(0,6)"><path d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
+  <svg viewBox="0 0 32 38" aria-hidden="true"><g transform="translate(0,2)"><path d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
   <span class="label">Questions?</span><span class="sr-only"> Contact options</span>
  </button>
 </div>
@@ -994,6 +1018,11 @@ section{padding:96px 0}
   /* draw it horizontally, then turn it upright */
   svg.innerHTML=`<defs>${JUTE}</defs><g transform="translate(11 0) rotate(90)">`+rope(0,162,()=>0,()=>0,12)+`</g>`;
   wrap.prepend(svg);
+  /* tablet and phone: a short rope from a nail instead */
+  const short=makeSvg('hang-short');short.setAttribute('viewBox','0 0 16 58');
+  short.innerHTML=`<defs>${JUTE}</defs><g transform="translate(8 0) rotate(90)">`+rope(0,58,()=>0,()=>0,9)+`</g>`;
+  const nail=document.createElement('span');nail.className='hang-nail';nail.setAttribute('aria-hidden','true');
+  wrap.prepend(short,nail);
  }
 
  /* menu tag: a short rope from the top edge of the screen */
@@ -1138,6 +1167,15 @@ section{padding:96px 0}
 document.querySelectorAll('video[data-end]').forEach(v=>{const end=+v.dataset.end;
  v.addEventListener('timeupdate',()=>{if(v.currentTime>=end){v.pause();v.currentTime=end}});
  v.addEventListener('seeking',()=>{if(v.currentTime>end)v.currentTime=end});});
+/* big play button: native controls appear once the video has started */
+document.querySelectorAll('.frame-video').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('.vid-play');if(!v||!b)return;
+ const end=+v.dataset.end||Infinity;v.controls=false;b.hidden=false;
+ const start=()=>{if(v.ended||v.currentTime>=end-.1)v.currentTime=.1;const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;w.classList.remove('is-playing')});};
+ b.addEventListener('click',()=>{start();v.focus({preventScroll:true})});
+ v.addEventListener('click',()=>{if(!v.controls)start()});
+ v.addEventListener('play',()=>{w.classList.add('is-playing');v.controls=true});
+ v.addEventListener('pause',()=>w.classList.remove('is-playing'));
+ v.addEventListener('ended',()=>w.classList.remove('is-playing'));});
 </script>
 <script>
 /* hanging photo cards: add the rope, swing once on view and again on hover or tap */
@@ -1166,6 +1204,40 @@ document.querySelectorAll('video[data-end]').forEach(v=>{const end=+v.dataset.en
   el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')push(el,Math.random()<.5?1:-1)});
   new IntersectionObserver((es,io)=>{if(es.some(x=>x.isIntersecting)){push(el,-1,500);io.disconnect()}},{threshold:.4}).observe(el);
  });
+})();
+</script>
+<script>
+/* Snow in the mobile menu: the same soft flakes as the hero, falling behind the links and treeline.
+   Runs only while the menu is open; none with reduced motion. */
+(function(){
+ const nav=document.getElementById('navlinks');if(!nav||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const st=document.createElement('style');
+ st.textContent='.menu-snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.navlinks>a{position:relative;z-index:1}';
+ document.head.appendChild(st);
+ const c=document.createElement('canvas');c.className='menu-snow';c.setAttribute('aria-hidden','true');nav.prepend(c);
+ const ctx=c.getContext('2d');let w=0,h=0,flakes=[],run=false,raf=0,last=0;
+ const make=y=>({x:Math.random()*w,y:y??Math.random()*h,r:.8+Math.random()*1.9,s:.3+Math.random()*.6,a:.35+Math.random()*.5,p:Math.random()*6.28,sw:.3+Math.random()*.6});
+ function size(){
+  const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  flakes=Array.from({length:Math.round(Math.min(50,Math.max(24,w/12)))},()=>make());
+ }
+ function tick(t){
+  const dt=Math.min(3,(t-last)/16.7||1);last=t;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#f1e6cf';
+  for(const f of flakes){
+   f.p+=.012*dt;f.y+=f.s*dt;f.x+=Math.sin(f.p)*f.sw*.4*dt;
+   if(f.y>h+4)Object.assign(f,make(-4));
+   if(f.x<-4)f.x=w+4;else if(f.x>w+4)f.x=-4;
+   ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+  }
+  if(run)raf=requestAnimationFrame(tick);
+ }
+ const start=()=>{if(run)return;if(w!==innerWidth||h!==innerHeight)size();run=true;last=performance.now();raf=requestAnimationFrame(tick)};
+ const stop=()=>{run=false;cancelAnimationFrame(raf)};
+ const sync=()=>nav.classList.contains('open')&&!document.hidden?start():stop();
+ new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',sync);
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(run)size()},150)});
 })();
 </script>
 </body>

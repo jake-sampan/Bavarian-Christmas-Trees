@@ -384,7 +384,7 @@ section{padding:120px 0}
  .footer-main{grid-template-columns:1fr;gap:34px}
  .footer-bottom{flex-direction:column}
  .help-btn .label{display:none}
- .help-btn{padding:12px}
+ .help-btn{width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -654,6 +654,15 @@ a.info-row:hover strong{color:var(--red)}
 .hero-photo.hang{--tilt:1.4deg}
 .feature.hang{--tilt:.6deg;--rope:96px}
 .card-rope{position:absolute;left:50%;bottom:100%;width:22px;height:var(--rope);margin-left:-11px;margin-bottom:-6px;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
+.card-nail{display:none}
+.hero-photo.hang{padding-top:26px}
+.hero-photo.hang::after{content:"";position:absolute;top:4px;left:50%;width:18px;height:18px;margin-left:-9px;z-index:1;border-radius:50%;background:var(--sky);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.hero-photo .card-rope{margin-bottom:-13px}
+/* tablet and phone: a short rope from a nail, with more room above the photo */
+@media (max-width:900px){
+ .hero-photo.hang{--rope:46px;margin-top:40px}
+ .hero-photo .card-nail{display:block;position:absolute;left:50%;top:calc(var(--rope) * -1 + 6px);width:14px;height:14px;margin-left:-7px;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4efe4 0 14%,#b9b3a6 38%,#6f6a60 78%,#4a463f);box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -1px 1px rgba(0,0,0,.35)}
+}
 @media (prefers-reduced-motion:no-preference){.hang.swing{animation:card-swing 2.6s var(--delay,0s) both}}
 @keyframes card-swing{
  0%{transform:rotate(var(--tilt));animation-timing-function:cubic-bezier(.3,0,.5,1)}
@@ -835,7 +844,7 @@ section{padding:96px 0}
   <a href="https://www.facebook.com/bavarianchristmastrees/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6c0-.8.4-1.2 1.3-1.2H17V1.2L14.4 1C11.4 1 10 2.8 10 5.5V8H7v3.6h3V23h4V11.6h3l.5-3.6z"/></svg>Message us <span>on Facebook</span><span class="sr-only"> (opens in a new tab)</span></a>
  </div>
  <button class="help-btn" aria-expanded="false" aria-controls="help-panel">
-  <svg viewBox="0 0 32 38" aria-hidden="true"><g transform="translate(0,6)"><path d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
+  <svg viewBox="0 0 32 38" aria-hidden="true"><g transform="translate(0,2)"><path d="M16.0 2.0 L21.1 8.5 L18.3 7.1 L23.0 15.0 L19.2 13.6 L25.0 21.5 L20.1 20.1 L27.0 28.0 L18.0 28.0 L18.0 32.0 L14.0 32.0 L14.0 28.0 L5.0 28.0 L11.9 20.1 L7.0 21.5 L12.8 13.6 L9.0 15.0 L13.7 7.1 L10.9 8.5Z"/></g></svg>
   <span class="label">Questions?</span><span class="sr-only"> Contact options</span>
  </button>
 </div>
@@ -1077,13 +1086,53 @@ section{padding:96px 0}
  const push=(el,dir,delay)=>{el.style.setProperty('--dir',dir);el.style.setProperty('--delay',(delay||0)+'ms');el.classList.remove('swing');void el.offsetWidth;el.classList.add('swing')};
  cards.forEach(el=>{
   el.classList.add('hang');
-  el.prepend(jute(parseFloat(getComputedStyle(el).getPropertyValue('--rope'))||160));
+  const ropeLen=()=>parseFloat(getComputedStyle(el).getPropertyValue('--rope'))||160;
+  let rope=jute(ropeLen());el.prepend(rope);
+  if(el.classList.contains('hero-photo')){
+   const nail=document.createElement('span');nail.className='card-nail';nail.setAttribute('aria-hidden','true');el.prepend(nail);
+   /* redraw the rope at its new length when crossing the tablet breakpoint */
+   matchMedia('(max-width:900px)').addEventListener('change',()=>{const r=jute(ropeLen());rope.replaceWith(r);rope=r});
+  }
   if(calm)return;
   el.addEventListener('animationend',e=>{if(e.target===el)el.classList.remove('swing')});
   el.addEventListener('pointerenter',e=>{if(el.classList.contains('swing'))return;const r=el.getBoundingClientRect();push(el,e.clientX<r.left+r.width/2?1:-1)});
   el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')push(el,Math.random()<.5?1:-1)});
   new IntersectionObserver((es,io)=>{if(es.some(x=>x.isIntersecting)){push(el,-1,500);io.disconnect()}},{threshold:.4}).observe(el);
  });
+})();
+</script>
+<script>
+/* Snow in the mobile menu: the same soft flakes as the hero, falling behind the links and treeline.
+   Runs only while the menu is open; none with reduced motion. */
+(function(){
+ const nav=document.getElementById('navlinks');if(!nav||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const st=document.createElement('style');
+ st.textContent='.menu-snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.navlinks>a{position:relative;z-index:1}';
+ document.head.appendChild(st);
+ const c=document.createElement('canvas');c.className='menu-snow';c.setAttribute('aria-hidden','true');nav.prepend(c);
+ const ctx=c.getContext('2d');let w=0,h=0,flakes=[],run=false,raf=0,last=0;
+ const make=y=>({x:Math.random()*w,y:y??Math.random()*h,r:.8+Math.random()*1.9,s:.3+Math.random()*.6,a:.35+Math.random()*.5,p:Math.random()*6.28,sw:.3+Math.random()*.6});
+ function size(){
+  const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  flakes=Array.from({length:Math.round(Math.min(50,Math.max(24,w/12)))},()=>make());
+ }
+ function tick(t){
+  const dt=Math.min(3,(t-last)/16.7||1);last=t;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#f1e6cf';
+  for(const f of flakes){
+   f.p+=.012*dt;f.y+=f.s*dt;f.x+=Math.sin(f.p)*f.sw*.4*dt;
+   if(f.y>h+4)Object.assign(f,make(-4));
+   if(f.x<-4)f.x=w+4;else if(f.x>w+4)f.x=-4;
+   ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+  }
+  if(run)raf=requestAnimationFrame(tick);
+ }
+ const start=()=>{if(run)return;if(w!==innerWidth||h!==innerHeight)size();run=true;last=performance.now();raf=requestAnimationFrame(tick)};
+ const stop=()=>{run=false;cancelAnimationFrame(raf)};
+ const sync=()=>nav.classList.contains('open')&&!document.hidden?start():stop();
+ new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',sync);
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(run)size()},150)});
 })();
 </script>
 </body>
